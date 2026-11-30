@@ -23,7 +23,7 @@
   --bg:#0c1717; --surface:#122322; --fg:#e8f1ee; --muted:#94aaa5; --line:#244240;
   --accent:#ff7a3d; --accent-fg:#1a0a02; --tint:#183130; --secret:#49c9bb; color-scheme:dark}
 *{box-sizing:border-box}
-body.has-player{padding-bottom:340px}
+body.has-player{padding-bottom:160px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
   padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
@@ -69,21 +69,22 @@ li.now{background:var(--tint)}
 li.now .t{color:var(--accent)}
 .head-play{align-self:flex-start;margin-top:8px;padding:10px 18px;font-size:14px}
 .hint{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:13px;color:var(--muted);max-width:64ch}
-#player{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--surface);border:1.5px solid var(--fg);border-radius:8px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#player{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--fg);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #player[hidden]{display:none}
-.vid{position:relative;aspect-ratio:16/9;background:#000}
+.pin{max-width:1180px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.vid{position:relative;flex:none;width:200px;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
 .vid #yt,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
-.pbody{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.np{min-width:0}
+.pbody{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.np{min-width:0;flex:1 1 150px}
 .np b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .np span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .np .st{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--secret)}
-.ctl{display:flex;gap:8px;align-items:center}
+.np-msg{flex-basis:100%}
+.ctl{display:flex;gap:8px;align-items:center;flex:none}
 .ctl button{font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 12px;border-radius:999px}
 .ctl button:hover{border-color:var(--fg)}
-.ctl .grow{flex:1}
-@media (max-width:760px){.head-play span{display:inline}.head-play{padding:10px 18px}}
-@media (max-width:520px){#player{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto}body.has-player{padding-bottom:360px}}
+.ctl #pp{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);min-width:72px}
+@media (max-width:620px){.vid{width:112px}.pin{gap:10px}.np{flex-basis:100%}.ctl{gap:6px}.ctl button{padding:8px 9px;font-size:12px}.ctl #pp{min-width:60px}}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;max-width:72ch}
 footer p{margin:0 0 8px}
 @media (max-width:760px){
@@ -94,10 +95,11 @@ footer p{margin:0 0 8px}
   nav .grp{display:none}
   nav .n{display:none}
   li{grid-template-columns:2rem minmax(0,1fr) auto}
-  .play span{display:none}
+  .acts .play span{display:none}
   .play{padding:9px}
 }
 @media (prefers-reduced-motion:no-preference){.play{transition:background .15s,color .15s}}
+@media (max-width:760px){.head-play span{display:inline}.head-play{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -121,16 +123,17 @@ footer p{margin:0 0 8px}
 </div>
 
 <div id="player" role="region" aria-label="Player" hidden>
-  <div class="vid"><div id="yt"></div></div>
-  <div class="pbody">
-    <div class="np"><span class="st" id="np-st"></span><b id="np-t">Nothing playing</b><span id="np-a"></span></div>
-    <div id="np-msg" class="hint" hidden style="margin:0"></div>
-    <div class="ctl">
-      <button type="button" id="prev" aria-label="Previous song">Prev</button>
-      <button type="button" id="pp" aria-label="Play or pause">Pause</button>
-      <button type="button" id="next" aria-label="Next song">Next</button>
-      <span class="grow"></span>
-      <button type="button" id="close" aria-label="Close player">Close</button>
+  <div class="pin">
+    <div class="vid"><div id="yt"></div></div>
+    <div class="pbody">
+      <div class="np"><span class="st" id="np-st"></span><b id="np-t">Nothing playing</b><span id="np-a"></span></div>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Previous song">Prev</button>
+        <button type="button" id="pp" aria-label="Play or pause">Pause</button>
+        <button type="button" id="next" aria-label="Next song">Next</button>
+        <button type="button" id="close" aria-label="Close player">Close</button>
+      </div>
+      <div id="np-msg" class="hint np-msg" hidden style="margin:0;max-width:none"></div>
     </div>
   </div>
 </div>
