@@ -6,32 +6,39 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Leonida Dial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout: a tuner. Station list is the dial (left rail, chip strip on phones), the selected station's tracklist fills the main column. */
+/* Look: Vice City dusk. Sunset hero (indigo to pink to orange) with a striped sun and palms; each station takes one neon colour (--st) for its buttons and seek bar. */
 :root{
-  --bg:#f2f5f3; --surface:#ffffff; --fg:#10201f; --muted:#51635f; --line:#d3dcd8;
-  --accent:#d9420b; --accent-fg:#ffffff; --tint:#e6eeea; --secret:#0b6b63;
-  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --bg:#fdf0ea; --surface:#ffffff; --fg:#26102e; --muted:#6c5470; --line:#ecd3d3;
+  --accent:#d81b6a; --accent-fg:#ffffff; --tint:#fbe3e6; --secret:#0a7f86;
+  --pink:#ff3d8b; --orange:#ff8a2b; --teal:#19c7bd; --yellow:#ffc933; --on-st:#1d0a2e; --st:var(--pink);
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1717; --surface:#122322; --fg:#e8f1ee; --muted:#94aaa5; --line:#244240;
-  --accent:#ff7a3d; --accent-fg:#1a0a02; --tint:#183130; --secret:#49c9bb; color-scheme:dark}}
+  --bg:#150a24; --surface:#20113a; --fg:#fbeaf3; --muted:#b99bbd; --line:#3b2358;
+  --accent:#ff5fa5; --accent-fg:#1d0a2e; --tint:#2c1749; --secret:#3ee6d6; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c1717; --surface:#122322; --fg:#e8f1ee; --muted:#94aaa5; --line:#244240;
-  --accent:#ff7a3d; --accent-fg:#1a0a02; --tint:#183130; --secret:#49c9bb; color-scheme:dark}
+  --bg:#150a24; --surface:#20113a; --fg:#fbeaf3; --muted:#b99bbd; --line:#3b2358;
+  --accent:#ff5fa5; --accent-fg:#1d0a2e; --tint:#2c1749; --secret:#3ee6d6; color-scheme:dark}
 *{box-sizing:border-box}
 body.has-player{padding-bottom:200px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
   padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
-header{padding-block:32px 20px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--fg)}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,7vw,4.4rem);line-height:.92;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.sub{margin:10px 0 0;color:var(--muted);max-width:46ch}
-.stats{display:flex;gap:24px;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.stats b{display:block;font-family:var(--f-display);font-size:2rem;letter-spacing:-.02em;color:var(--fg);font-weight:700;text-transform:none}
+header{position:relative;overflow:hidden;margin-top:16px;border-radius:10px;padding:44px 28px 30px;color:#fff;
+  background:linear-gradient(180deg,#1d0a3d 0%,#7d1a72 40%,#e8407a 72%,#ff9a4a 100%);border-bottom:4px solid var(--teal)}
+header .txt{position:relative;z-index:1;max-width:560px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(3.2rem,11vw,6.6rem);line-height:.86;letter-spacing:.01em;text-transform:uppercase;font-style:italic;margin:0;text-shadow:0 3px 0 rgba(29,10,61,.55),0 0 28px rgba(255,61,139,.55)}
+.sub{margin:14px 0 0;color:#fff;max-width:44ch;text-shadow:0 1px 6px rgba(29,10,61,.6)}
+.stats{display:flex;gap:26px;margin-top:20px;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#ffe9f2}
+.stats b{display:block;font-family:var(--f-display);font-size:2.4rem;line-height:1;letter-spacing:.01em;color:#fff;font-weight:900;font-style:italic}
+.art{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:70%;z-index:0;overflow:visible}
+@media (max-width:760px){header{padding:32px 18px 24px}.art{opacity:.5;max-width:100%}}
 .search{margin-block:20px}
 .search input{width:100%;font:inherit;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px}
 .search input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -40,13 +47,13 @@ nav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;borde
 nav button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
 nav button:hover{background:var(--tint)}
 nav button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-nav button[aria-current="true"]{background:var(--fg);color:var(--bg)}
+nav button[aria-current="true"]{background:linear-gradient(90deg,var(--pink),var(--orange));color:var(--on-st);font-weight:700}
 nav .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);flex:none}
-nav button[aria-current="true"] .n{color:var(--bg);opacity:.75}
+nav button[aria-current="true"] .n{color:var(--on-st);opacity:.8}
 .grp{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 10px 6px}
 main{min-width:0}
-.st-head{display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.st-head h2{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+.st-head{display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:3px solid var(--st)}
+.st-head h2{font-family:var(--f-display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px}
 .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:1px 7px;border-radius:3px}
 .tag.secret{color:var(--secret)}
@@ -62,14 +69,14 @@ li .txt{min-width:0}
 .play svg{width:12px;height:12px;fill:currentColor}
 .empty{padding:40px 0;color:var(--muted)}
 .acts{display:flex;gap:8px;align-items:center}
-button.play{font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-fg);border:1.5px solid var(--accent)}
-button.play:hover{filter:brightness(1.08);background:var(--accent);color:var(--accent-fg)}
+button.play{font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:var(--st);color:var(--on-st);border:1.5px solid var(--st)}
+button.play:hover{filter:brightness(1.1);background:var(--st);color:var(--on-st)}
 a.ext{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-decoration:underline;white-space:nowrap}
-li.now{background:var(--tint)}
-li.now .t{color:var(--accent)}
+li.now{background:var(--tint);box-shadow:inset 4px 0 0 var(--st)}
+li.now .t{text-decoration:underline;text-decoration-color:var(--st);text-decoration-thickness:3px;text-underline-offset:3px}
 .head-play{align-self:flex-start;margin-top:8px;padding:10px 18px;font-size:14px}
 .hint{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:6px;font-size:13px;color:var(--muted);max-width:64ch}
-#player{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--fg);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#player{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--surface);border-top:3px solid var(--st);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #player[hidden]{display:none}
 .pin{max-width:1180px;margin:0 auto;display:flex;gap:14px;align-items:center}
 .vid{position:relative;flex:none;width:200px;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
@@ -86,9 +93,9 @@ li.now .t{color:var(--accent)}
 .seek span{flex:none;min-width:3.2em}
 .seek span:last-child{text-align:right}
 #seek{flex:1;min-width:0;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--pct:0%}
-#seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--accent) var(--pct),var(--line) var(--pct))}
+#seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--st) var(--pct),var(--line) var(--pct))}
 #seek::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
-#seek::-moz-range-progress{height:6px;border-radius:3px;background:var(--accent)}
+#seek::-moz-range-progress{height:6px;border-radius:3px;background:var(--st)}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--fg);border:2px solid var(--surface);margin-top:-5px}
 #seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--fg);border:2px solid var(--surface)}
 #seek:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -97,8 +104,8 @@ li.now .t{color:var(--accent)}
 .ctl button:hover{background:var(--tint)}
 .ctl button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ctl button svg{width:22px;height:22px;fill:currentColor}
-.ctl #pp{width:52px;height:52px;background:var(--accent);color:var(--accent-fg)}
-.ctl #pp:hover{filter:brightness(1.1);background:var(--accent)}
+.ctl #pp{width:52px;height:52px;background:var(--st);color:var(--on-st)}
+.ctl #pp:hover{filter:brightness(1.1);background:var(--st)}
 .ctl #pp svg{width:26px;height:26px}
 .ctl #close{margin-left:12px;width:32px;height:32px;color:var(--muted)}
 .ctl #close svg{width:16px;height:16px}
@@ -124,11 +131,24 @@ footer p{margin:0 0 8px}
 <body>
 <div class="wrap">
 <header>
-  <div>
+  <svg class="art" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+      <mask id="sm"><rect width="420" height="260" fill="#fff"/><rect y="138" width="420" height="3" fill="#000"/><rect y="153" width="420" height="5" fill="#000"/><rect y="169" width="420" height="7" fill="#000"/><rect y="186" width="420" height="9" fill="#000"/></mask>
+    </defs>
+    <circle cx="250" cy="130" r="78" fill="url(#sg)" mask="url(#sm)"/>
+    <rect x="-2000" y="214" width="4000" height="46" fill="#1d0a3d"/>
+    <g fill="none" stroke="#1d0a3d" stroke-linecap="round">
+      <g transform="translate(330 222)"><path d="M0 0C4-50 8-100 18-150" stroke-width="7"/><g stroke-width="5"><path d="M18-150Q-8-178-52-152"/><path d="M18-150Q2-196-34-190"/><path d="M18-150Q38-198 74-180"/><path d="M18-150Q52-176 82-142"/><path d="M18-150Q-20-150-44-118"/></g></g>
+      <g transform="translate(96 222)"><path d="M0 0C-4-40-6-78-12-112" stroke-width="6"/><g stroke-width="4.5"><path d="M-12-112Q-34-138-70-118"/><path d="M-12-112Q-26-150-56-146"/><path d="M-12-112Q4-152 36-140"/><path d="M-12-112Q18-132 40-104"/></g></g>
+    </g>
+  </svg>
+  <div class="txt">
+    <p class="kicker">Radio dial · Leonida</p>
     <h1>Leonida Dial</h1>
-    <p class="sub">Every radio station and every song in Grand Theft Auto VI, with one tap to find each track on YouTube Music.</p>
+    <p class="sub">Every radio station and every song in Grand Theft Auto VI. Press play and the dial does the rest.</p>
+    <div class="stats" id="stats"></div>
   </div>
-  <div class="stats" id="stats"></div>
 </header>
 <div class="search"><input id="q" type="search" placeholder="Search any song or artist across all stations" aria-label="Search songs and artists" autocomplete="off"></div>
 <div class="layout">
@@ -1068,6 +1088,7 @@ War | Low Rider
 
 <script>
 (function(){
+  var PAL=['var(--pink)','var(--orange)','var(--teal)','var(--yellow)'];
   var raw=document.getElementById('data').textContent.split('\n');
   var stations=[],cur=null;
   function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -1078,6 +1099,7 @@ War | Low Rider
       var secret=/!$/.test(p[0]); var name=p[0].replace(/\s*!$/,'');
       cur={id:slug(name),name:name,genre:p[1]||'',hosts:p[2]||'',secret:secret,
            group:/\(on VCRR\)|^Additional/.test(name)?'Bonus':'Stations',tracks:[]};
+      cur.color=PAL[stations.length%PAL.length];
       stations.push(cur);
     } else if(cur){
       var i=l.indexOf(' | '); cur.tracks.push({a:l.slice(0,i),s:l.slice(i+3),st:cur});
@@ -1124,6 +1146,7 @@ War | Low Rider
         '<button type="button" class="play head-play" data-i="0">'+icon+'<span>Play station</span></button></div>'+
         '<ol>'+s.tracks.map(function(t,i){return row(t,i,false)}).join('')+'</ol>';
     }
+    mainEl.style.setProperty('--st',q?'var(--pink)':stations.filter(function(x){return x.id===current})[0].color);
     renderNav();
     markNow();
   }
@@ -1210,7 +1233,7 @@ War | Low Rider
   function step(d){var n=pos+d;if(n<0||n>=queue.length)return;go(n)}
   function go(i){
     pos=i;var t=queue[i],my=++seq;
-    document.body.classList.add('has-player');P.hidden=false;
+    document.body.classList.add('has-player');P.hidden=false;P.style.setProperty('--st',t.st.color);
     npT.textContent=t.s;npA.textContent=t.a;npS.textContent=t.st.name;showMsg('');
     seekEl.max=0;seekEl.value=0;tcur.textContent='0:00';tdur.textContent='0:00';paintSeek();
     document.getElementById('prev').disabled=(i===0);document.getElementById('next').disabled=(i>=queue.length-1);
