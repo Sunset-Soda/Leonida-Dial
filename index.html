@@ -1112,11 +1112,11 @@ War | Low Rider
   });
   [{id:'the-wipe',name:'The Wipe',genre:'Talk radio and satire',
     desc:'A talk station about satire and the strange events and characters of Leonida. Its broadcasts refer to local stories from around the state.',
-    prog:'',q:'GTA 6 The Wipe radio',vid:'ur_PsGA1D4U'},
+    shows:[{s:'Full broadcast',vid:'ur_PsGA1D4U'}]},
    {id:'wktt',name:'WKTT',genre:'Conservative talk radio',
     desc:'WKTT (We Know the Truth) returns from Grand Theft Auto IV. It mixes political and social satire with call-in programming, and uses a bald eagle and an American flag in its branding.',
-    prog:'The Richard Bastion Show',q:'GTA 6 WKTT radio',vid:'Yo0JCZsmN4E'}].forEach(function(t){
-    stations.push({id:t.id,name:t.name,genre:t.genre,hosts:'',secret:false,group:'Talk',talk:true,desc:t.desc,prog:t.prog,q:t.q,vid:t.vid,tracks:[],color:PAL[stations.length%PAL.length]});
+    shows:[{s:'Hit the Bricks with Dominic "The Brick" Brizzolato',vid:'5JxH23ymYBY'},{s:'The Richard Bastion Show',vid:'FstEZgCLBh8'}]}].forEach(function(t){
+    stations.push({id:t.id,name:t.name,genre:t.genre,hosts:'',secret:false,group:'Talk',talk:true,desc:t.desc,shows:t.shows,tracks:[],color:PAL[stations.length%PAL.length]});
   });
   var all=[]; stations.forEach(function(s){all=all.concat(s.tracks)});
   var qEl=document.getElementById('q'),mainEl=document.getElementById('main'),navEl=document.getElementById('stations');
@@ -1133,7 +1133,7 @@ War | Low Rider
     return '<li data-i="'+i+'"><span class="i">'+(i+1)+'</span><div class="txt"><div class="t">'+esc(t.s)+'</div><div class="a">'+esc(t.a)+'</div>'+
       (showStation?'<div class="s">'+esc(t.st.name)+'</div>':'')+'</div>'+
       '<div class="acts"><button type="button" class="play" data-i="'+i+'" aria-label="Play '+esc(t.s)+' by '+esc(t.a)+'">'+icon+'<span>Play</span></button>'+
-      '<a class="ext" href="'+link(t)+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.s)+' on YouTube Music">YT Music</a></div></li>';
+      '<a class="ext" href="'+link(t)+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.s)+' on '+(t.vid?'YouTube':'YouTube Music')+'">'+(t.vid?'YouTube':'YT Music')+'</a></div></li>';
   }
   function renderNav(){
     var h='',g='';
@@ -1154,12 +1154,11 @@ War | Low Rider
     } else {
       var s=stations.filter(function(x){return x.id===current})[0];
       if(s.talk){
-        view=[{a:s.name,s:'Full broadcast',st:s,vid:s.vid}];
-        mainEl.innerHTML='<div class="st-head"><h2>'+esc(s.name)+'</h2><div class="meta"><span class="tag">Talk only</span><span>'+esc(s.genre)+'</span></div>'+
-          '<button type="button" class="play head-play" data-i="0">'+icon+'<span>Play full broadcast</span></button></div>'+
-          '<div class="talk"><p>'+esc(s.desc)+'</p>'+(s.prog?'<p><b>Programme:</b> '+esc(s.prog)+'</p>':'')+
-          '<p class="muted">The recording is a video on YouTube. Use the seek bar in the player to jump around.</p>'+
-          '<a class="ext" href="https://www.youtube.com/watch?v='+s.vid+'" target="_blank" rel="noopener">Open on YouTube</a></div>';
+        view=s.shows.map(function(x){return {a:s.name,s:x.s,st:s,vid:x.vid}});
+        mainEl.innerHTML='<div class="st-head"><h2>'+esc(s.name)+'</h2><div class="meta"><span class="tag">Talk only</span><span>'+esc(s.genre)+'</span><span>'+view.length+' show'+(view.length===1?'':'s')+'</span></div>'+
+          '<button type="button" class="play head-play" data-i="0">'+icon+'<span>Play '+(view.length>1?'all shows':'show')+'</span></button></div>'+
+          '<div class="talk"><p>'+esc(s.desc)+'</p></div>'+
+          '<ol>'+view.map(function(t,i){return row(t,i,false)}).join('')+'</ol>';
         mainEl.style.setProperty('--st',s.color);
         renderNav();markNow();return;
       }
