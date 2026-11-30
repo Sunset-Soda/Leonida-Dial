@@ -1244,6 +1244,13 @@ War | Low Rider
           showMsg('YouTube refused to load the player on this page. This usually means the page was opened as a local file. Put the site on a web host, or run <code>python3 -m http.server</code> in this folder and open http://localhost:8000.');
           return;
         }
+        if(e&&(e.data===101||e.data===150)){
+          var why='YouTube will not play this video on other websites (it is age-restricted or the uploader turned embedding off).';
+          if(queue.length>1&&pos<queue.length-1){skipBad(why);return}
+          seq++;
+          showMsg(why+' <a class="ext" href="'+link(queue[pos])+'" target="_blank" rel="noopener">Watch on YouTube</a>');
+          return;
+        }
         skipBad('This song cannot be played here.');
       }
     }});
